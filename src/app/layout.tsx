@@ -27,11 +27,20 @@ export const viewport = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html lang="en">
+      <head>
+        {/* Preload HubSpot Form Script */}
+        <link
+          rel="preconnect"
+          href="https://js-eu1.hsforms.net"
+          crossOrigin="anonymous"
+        />
+        <link rel="dns-prefetch" href="https://js-eu1.hsforms.net" />
+      </head>
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         {children}
       </body>
